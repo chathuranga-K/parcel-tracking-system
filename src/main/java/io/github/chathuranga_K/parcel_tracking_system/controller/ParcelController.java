@@ -1,5 +1,7 @@
 package io.github.chathuranga_K.parcel_tracking_system.controller;
 
+import io.github.chathuranga_K.parcel_tracking_system.enums.Category;
+import io.github.chathuranga_K.parcel_tracking_system.enums.ParcelStatus;
 import io.github.chathuranga_K.parcel_tracking_system.model.Parcel;
 import io.github.chathuranga_K.parcel_tracking_system.service.ParcelService;
 import io.github.chathuranga_K.parcel_tracking_system.service.PostOfficeService;
@@ -7,15 +9,19 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
+
 // http://localhost:8080/parcels
 @Controller
 @RequestMapping("/parcels")
 public class ParcelController {
     private final ParcelService parcelService;
+    private final PostOfficeService postOfficeService;
 
     // Constructor for ParcelService
     public ParcelController(ParcelService parcelService, PostOfficeService postOfficeService) {
         this.parcelService = parcelService;
+        this.postOfficeService = postOfficeService;
     }
 
     // http://localhost:8080/parcels
@@ -30,22 +36,35 @@ public class ParcelController {
     // Redirects to the form to create a new parcel
     @GetMapping("/new")
     public String showForm(Model model) {
-        model.addAttribute("parcel", new Parcel());
+        model.addAttribute("parcel", new Parcel());                    // Add a new Parcel object to the model
+        model.addAttribute("categories", Category.values());            // Add all Category enum values to the model
+        model.addAttribute("statuses", ParcelStatus.values());          // Add all ParcelStatus enum values to the model
+        model.addAttribute("postOffices", postOfficeService.findAll()); // Add all PostOffice objects to the model
         return "parcels/form";
     }
 
     // redirects to the form to edit an existing parcel with the given id
     @GetMapping("/{id}/edit")
     public String showEditForm(@PathVariable Long id, Model model) {
-        Parcel parcel = parcelService.findById(id);
-        model.addAttribute("parcel", parcel);
+        model.addAttribute("parcel", parcelService.findById(id));       // Add the parcel with the given id to the model
+        model.addAttribute("postOffices", postOfficeService.findAll()); // Add all PostOffice objects to the model
+        model.addAttribute("categories", Category.values());            // Add all Category enum values to the model
+        model.addAttribute("statuses", ParcelStatus.values());          // Add all ParcelStatus enum values to the model
         return "parcels/editForm";
     }
 
     // Get the form data and save it to the database
     @PostMapping
-    public String save(@ModelAttribute Parcel parcel) {
-        parcelService.save(parcel);
+    public String save(@ModelAttribute Parcel parcel,
+                       @RequestParam Long originLocation,
+                       @RequestParam Long destinationLocation) {
+        parcel.setTrackingId(parcelService.generateTrackingId());                       // Generate tracking ID
+        parcel.setStatus(ParcelStatus.REGISTERED);                                      // Set status to REGISTERED
+        parcel.setOriginLocation(postOfficeService.findById(originLocation));           // Set originLocation to the PostOffice by given id
+        parcel.setDestinationLocation(postOfficeService.findById(destinationLocation));  // Set destinationLocation to the PostOffice by given id
+        parcel.setRegisteredDate(LocalDateTime.now());                                  // Set registeredDate to current date and time
+
+        parcelService.save(parcel);                                                     // Save the parcel to the database
         return "redirect:/parcels";
     }
 
