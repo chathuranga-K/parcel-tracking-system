@@ -22,12 +22,17 @@ public class PostOfficeService {
     }
 
     // Saves and updates a PostOffice
-    public PostOffice save(PostOffice postOffice) {
-        return repository.save(postOffice);
+    public void save(PostOffice postOffice) {
+        repository.save(postOffice);
     }
 
     // Find a PostOffice by its ID
     public PostOffice findById(Long id) {
         return repository.findById(id).orElse(null);
+    }
+
+    // Delete a PostOffice by its ID
+    public void deleteById(Long id) {
+        repository.deleteById(id);
     }
 }
