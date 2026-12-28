@@ -5,6 +5,7 @@ import io.github.chathuranga_K.parcel_tracking_system.repository.ParcelRepositor
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class ParcelService {
@@ -33,5 +34,10 @@ public class ParcelService {
     // Delete a Parcel by its ID
     public void deleteById(Long id) {
         parcelRepository.deleteById(id);
+    }
+
+    // Generate a random tracking ID
+    public String generateTrackingId() {
+        return "PCL" + UUID.randomUUID().toString().substring(0,6).toUpperCase();
     }
 }
