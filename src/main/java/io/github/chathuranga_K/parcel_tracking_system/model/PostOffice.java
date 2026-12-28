@@ -9,30 +9,30 @@ import jakarta.persistence.Id;
 public class PostOffice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
     private String name;
     private String district;
     private String province;
     private String contactNumber;
-    private boolean active;
+    private boolean isActive = true;
 
     // default constructor
     public PostOffice() {}
 
     // parameterized constructor
-    public PostOffice(long id, String name, String district, String province, String contactNumber, boolean active) {
+    public PostOffice(Long id, String name, String district, String province, String contactNumber, boolean isActive) {
         this.id = id;
         this.name = name;
         this.district = district;
         this.province = province;
         this.contactNumber = contactNumber;
-        this.active = active;
+        this.isActive = isActive;
     }
 
     // ID
-    public long getId() {
+    public Long getId() {
         return id;}
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;}
 
     // Name
@@ -60,9 +60,9 @@ public class PostOffice {
         this.contactNumber = contactNumber;}
 
     // Active
-    public boolean isActive() {
-        return active;}
-    public void setActive(boolean active) {
-        this.active = active;}
+    public boolean getIsActive() {
+        return isActive;}
+    public void setIsActive(boolean active) {
+        this.isActive = active;}
 
 }
