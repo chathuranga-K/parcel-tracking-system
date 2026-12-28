@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Branch Detials</title>
+    <!-- main style sheet -->
+    <link rel="stylesheet" th:href="@{/css/heading.css}">
+    <!-- forms style sheet -->
+    <link rel="stylesheet" th:href="@{/css/forms.css}">
+
+    <!-- BootStrap Frame work CSS layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+</head>
+<body>
+<header class="app-navbar">
+    <h1 class="app-title">Edit Branch Detials</h1>
+</header>
+
+<div class="container workspace-container">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+
+            <div class="card workspace-card">
+                <div class="workspace-header text-center">
+                    <h2>Parcel Details</h2>
+                </div>
+
+                <div class="table-responsive-wrapper">
+                    <form method="POST" th:action="@{/parcels/{id}(id=${parcel.id})}" th:object="${parcel}">
+
+                        <!-- Tracking ID LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="trackingId" class="form-label">Tracking ID</label>
+                            <input id="trackingId" type="text" class="form-control" placeholder="e.g. 1234567890" th:field="*{trackingId}" readonly>
+                            <div th:if="${#fields.hasErrors('trackingId')}" class="invalid-feedback d-block" th:errors="*{trackingId}"></div>
+                        </div>
+
+                        <!-- Sender Name LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="senderName" class="form-label">Sender Name</label>
+                            <input id="senderName" type="text" class="form-control" placeholder="e.g. John Doe" th:field="*{senderName}" required>
+                            <div th:if="${#fields.hasErrors('senderName')}" class="invalid-feedback d-block" th:errors="*{senderName}"></div>
+                        </div>
+
+                        <!-- Sender Address LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="senderAddress" class="form-label">Sender Address</label>
+                            <input id="senderAddress" type="text" class="form-control" placeholder="    e.g. 123 Main St, City, Country" th:field="*{senderAddress}" required>
+                            <div th:if="${#fields.hasErrors('senderAddress')}" class="invalid-feedback d-block" th:errors="*{senderAddress}"></div>
+                        </div>
+
+                        <!-- Receiver Name LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="receiverName" class="form-label">Receiver Name</label>
+                            <input id="receiverName" type="text" class="form-control" placeholder="e.g. Jane Smith" th:field="*{receiverName}" required>
+                            <div th:if="${#fields.hasErrors('receiverName')}" class="invalid-feedback d-block" th:errors="*{receiverName}"></div>
+                        </div>
+
+                        <!-- Receiver Address LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="receiverAddress" class="form-label">Receiver Address</label>
+                            <input id="receiverAddress" type="text" class="form-control" placeholder="e.g. 456 Oak Ave, City, Country" th:field="*{receiverAddress}" required>
+                            <div th:if="${#fields.hasErrors('receiverAddress')}" class="invalid-feedback d-block" th:errors="*{receiverAddress}"></div>
+                        </div>
+
+                        <!-- Weight LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="weight" class="form-label">Weight</label>
+                            <input id="weight" type="text" class="form-control" placeholder="e.g. 2.5 kg" th:field="*{weight}" required>
+                            <div th:if="${#fields.hasErrors('weight')}" class="invalid-feedback d-block" th:errors="*{weight}"></div>
+                        </div>
+
+                        <!-- Category LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <input id="category" type="text" class="form-control" placeholder="e.g. Electronics" th:field="*{category}" required>
+                            <div th:if="${#fields.hasErrors('category')}" class="invalid-feedback d-block" th:errors="*{category}"></div>
+                        </div>
+
+                        <!-- Status LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <select id="status" class="form-control" th:field="*{status}" required>
+                                <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option>
+                            </select>
+                        </div>
+
+                        <!-- Registered Date LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="registeredDate" class="form-label">Registered Date</label>
+                                <input id="registeredDate" type="date" class="form-control" th:field="*{registeredDate}" required>
+                            <div th:if="${#fields.hasErrors('registeredDate')}" class="invalid-feedback d-block" th:errors="*{registeredDate}"></div>
+                        </div>
+
+                        <!-- Origin Location LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="originLocation" class="form-label">Origin Location</label>
+                            <input id="originLocation" type="text" class="form-control" placeholder="e.g. New York, USA" th:field="*{originLocation}" required>
+                            <div th:if="${#fields.hasErrors('originLocation')}" class="invalid-feedback d-block" th:errors="*{originLocation}"></div>
+                        </div>
+
+                        <!-- Destination Location LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="destinationLocation" class="form-label">Destination Location</label>
+                            <input id="destinationLocation" type="text" class="form-control" placeholder="e.g. London, UK" th:field="*{destinationLocation}" required>
+                            <div th:if="${#fields.hasErrors('destinationLocation')}" class="invalid-feedback d-block" th:errors="*{destinationLocation}"></div>
+                        </div>
+
+                        <!-- Current Location LABEL-->
+                        <div class="form-field mb-3">
+                            <label for="currentLocation" class="form-label">Current Location</label>
+                            <input id="currentLocation" type="text" class="form-control" placeholder="e.g. Paris, France" th:field="*{currentLocation}" required>
+                            <div th:if="${#fields.hasErrors('currentLocation')}" class="invalid-feedback d-block" th:errors="*{currentLocation}"></div>
+                        </div>
+
+                        <!-- SUBMIT BUTTON -->
+                        <div>
+                            <a th:href="@{/parcels}" class="btn btn-sm btn-action-delete">Cancel</a>
+                            <button type="submit" class="btn btn-sm btn-action-edit">Update</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
