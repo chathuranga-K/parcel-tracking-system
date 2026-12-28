@@ -22,7 +22,7 @@ public class PostOfficeController {
     @GetMapping
     public String getAllPostOffices(Model model) {
         model.addAttribute("postOffices", postOfficeService.findAll());
-        return "index";
+        return "post-offices/index";
     }
 
     // http://localhost:8080/post-offices/new
@@ -30,7 +30,15 @@ public class PostOfficeController {
     @GetMapping("/new")
     public String showForm(Model model) {
         model.addAttribute("postOffice", new PostOffice());
-        return "form";
+        return "post-offices/form";
+    }
+
+    // redirects to the form to edit an existing post office with the given id
+    @GetMapping("/{id}/edit")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        PostOffice postOffice = postOfficeService.findById(id);
+        model.addAttribute("postOffice", postOffice);
+        return "post-offices/editForm";
     }
 
     // Get the form data and save it to the database
@@ -40,13 +48,7 @@ public class PostOfficeController {
         return "redirect:/post-offices";
     }
 
-    @GetMapping("/{id}/edit")
-    public String showEditForm(@PathVariable Long id, Model model) {
-        PostOffice postOffice = postOfficeService.findById(id);
-        model.addAttribute("postOffice", postOffice);
-        return "editForm";
-    }
-
+    // Update the post office with the given id and save it to the database
     @PostMapping("/{id}")
     public String update(@PathVariable Long id, @ModelAttribute PostOffice postOffice) {
         postOffice.setId(id);
@@ -54,6 +56,7 @@ public class PostOfficeController {
         return "redirect:/post-offices";
     }
 
+    // Delete the post office with the given id and redirect to the post offices page
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id) {
         postOfficeService.deleteById(id);
