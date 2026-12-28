@@ -16,19 +16,19 @@ public class PostOfficeService {
         this.postOfficeRepository = repository;
     }
 
-    // Return all PostOffices
+    // Find and return all PostOffices
     public List<PostOffice> findAll() {
         return postOfficeRepository.findAll();
-    }
-
-    // Saves and updates a PostOffice
-    public void save(PostOffice postOffice) {
-        postOfficeRepository.save(postOffice);
     }
 
     // Find a PostOffice by its ID
     public PostOffice findById(Long id) {
         return postOfficeRepository.findById(id).orElse(null);
+    }
+
+    // Saves and updates a PostOffice
+    public void save(PostOffice postOffice) {
+        postOfficeRepository.save(postOffice);
     }
 
     // Delete a PostOffice by its ID
