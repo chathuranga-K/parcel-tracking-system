@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Add New Branch</title>
+        <!-- main style sheet -->
+        <link rel="stylesheet" th:href="@{/css/heading.css}">
+        <!-- forms style sheet -->
+        <link rel="stylesheet" th:href="@{/css/form.css}">
+
+        <!-- BootStrap Frame work CSS layout -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    </head>
+
+
+    <body class="app-background">
+    <!-- Top Navigation Header -->
+        <header class="app-navbar">
+            <h1 class="app-title">Register New Branch</h1>
+        </header>
+
+        <div class="container workspace-container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+
+                    <div class="card workspace-card">
+                        <div class="workspace-header text-center">
+                            <h2>New Branch Details</h2>
+                        </div>
+
+                        <div class="table-responsive-wrapper">
+                            <form method="POST" th:action="@{/post-offices}" th:object="${postOffice}">
+
+                                <!-- NAME LABEL-->
+                                <div class="form-field">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input id="name" type="text" class="form-control" placeholder="e.g. Colombo Fort" th:field="${postOffice.name}" required>
+                                    <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback d-block" th:errors="${postOffice.name}"></div>
+                                </div>
+
+                                <!-- District LABEL-->
+                                <div class="form-field">
+                                    <label for="district" class="form-label">District</label>
+                                    <input id="district" type="text" class="form-control" placeholder="e.g. Colombo" th:field="${postOffice.district}" required>
+                                    <div th:if="${#fields.hasErrors('district')}" class="invalid-feedback d-block" th:errors="${postOffice.district}"></div>
+                                </div>
+
+                                <!-- Province LABEL-->
+                                <div class="form-field">
+                                    <label for="province" class="form-label">Province</label>
+                                    <input id="province" type="text" class="form-control" placeholder="e.g. Western Province" th:field="${postOffice.province}" required>
+                                    <div th:if="${#fields.hasErrors('province')}" class="invalid-feedback d-block" th:errors="${postOffice.province}"></div>
+                                </div>
+
+                                <!-- Contact Number LABEL-->
+                                <div class="form-field">
+                                    <label for="contactNumber" class="form-label">Contact Number</label>
+                                    <input id="contactNumber" type="text" class="form-control" placeholder="e.g. 011-1234567" th:field="${postOffice.contactNumber}" required>
+                                    <div th:if="${#fields.hasErrors('contactNumber')}" class="invalid-feedback d-block" th:errors="${postOffice.contactNumber}"></div>
+                                </div>
+
+                                <!-- Status LABEL-->
+                                <div class="form-field">
+                                    <label for="isActive" class="form-label">Status</label>
+                                    <select id="isActive" class="form-control" th:field="${postOffice.isActive}" required>
+                                        <option value="true" selected>Active</option>
+                                        <option value="false">Inactive</option>
+                                    </select>
+                                    <div th:if="${#fields.hasErrors('isActive')}" class="invalid-feedback d-block" th:errors="${postOffice.isActive}"></div>
+                                </div>
+
+                                <!-- SUBMIT BUTTON -->
+                                <div>
+                                    <a th:href="@{/post-offices}" class="btn btn-sm btn-action-delete">Cancel</a>
+                                    <button type="submit" class="btn btn-sm btn-action-edit">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
