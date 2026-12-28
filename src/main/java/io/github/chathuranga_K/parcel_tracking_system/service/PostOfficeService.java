@@ -9,30 +9,30 @@ import java.util.List;
 @Service
 public class PostOfficeService {
     // Declare a private final field for PostOfficeRepository
-    private final PostOfficeRepository repository;
+    private final PostOfficeRepository postOfficeRepository;
 
     // Constructor injection for PostOfficeRepository
     public PostOfficeService(PostOfficeRepository repository) {
-        this.repository = repository;
+        this.postOfficeRepository = repository;
     }
 
     // Return all PostOffices
     public List<PostOffice> findAll() {
-        return repository.findAll();
+        return postOfficeRepository.findAll();
     }
 
     // Saves and updates a PostOffice
     public void save(PostOffice postOffice) {
-        repository.save(postOffice);
+        postOfficeRepository.save(postOffice);
     }
 
     // Find a PostOffice by its ID
     public PostOffice findById(Long id) {
-        return repository.findById(id).orElse(null);
+        return postOfficeRepository.findById(id).orElse(null);
     }
 
     // Delete a PostOffice by its ID
     public void deleteById(Long id) {
-        repository.deleteById(id);
+        postOfficeRepository.deleteById(id);
     }
 }
