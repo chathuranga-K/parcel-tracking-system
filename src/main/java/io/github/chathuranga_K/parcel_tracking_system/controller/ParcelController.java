@@ -63,6 +63,7 @@ public class ParcelController {
         parcel.setTrackingId(parcelService.generateTrackingId());                       // Generate tracking ID
         parcel.setStatus(ParcelStatus.REGISTERED);                                      // Set status to REGISTERED
         parcel.setOriginLocation(postOfficeService.findById(originLocation));           // Set originLocation to the PostOffice by given id
+        parcel.setCurrentLocation(postOfficeService.findById(originLocation));          // Set currentLocation as the origin location
         parcel.setDestinationLocation(postOfficeService.findById(destinationLocation)); // Set destinationLocation to the PostOffice by given id
         parcel.setRegisteredDate(LocalDateTime.now());                                  // Set registeredDate to current date and time
 
