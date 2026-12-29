@@ -24,6 +24,8 @@ public class ParcelController {
         this.postOfficeService = postOfficeService;
     }
 
+    // ---------- HTML endpoints for displaying and managing parcels web pages ----------
+
     // http://localhost:8080/parcels
     // Get all parcels and display them in the parcels.html page
     @GetMapping
@@ -36,7 +38,7 @@ public class ParcelController {
     // Redirects to the form to create a new parcel
     @GetMapping("/new")
     public String showForm(Model model) {
-        model.addAttribute("parcel", new Parcel());                    // Add a new Parcel object to the model
+        model.addAttribute("parcel", new Parcel());                     // Add a new Parcel object to the model
         model.addAttribute("categories", Category.values());            // Add all Category enum values to the model
         model.addAttribute("statuses", ParcelStatus.values());          // Add all ParcelStatus enum values to the model
         model.addAttribute("postOffices", postOfficeService.findAll()); // Add all PostOffice objects to the model
@@ -61,14 +63,14 @@ public class ParcelController {
         parcel.setTrackingId(parcelService.generateTrackingId());                       // Generate tracking ID
         parcel.setStatus(ParcelStatus.REGISTERED);                                      // Set status to REGISTERED
         parcel.setOriginLocation(postOfficeService.findById(originLocation));           // Set originLocation to the PostOffice by given id
-        parcel.setDestinationLocation(postOfficeService.findById(destinationLocation));  // Set destinationLocation to the PostOffice by given id
+        parcel.setDestinationLocation(postOfficeService.findById(destinationLocation)); // Set destinationLocation to the PostOffice by given id
         parcel.setRegisteredDate(LocalDateTime.now());                                  // Set registeredDate to current date and time
 
         parcelService.save(parcel);                                                     // Save the parcel to the database
         return "redirect:/parcels";
     }
 
-    // Update the parcel with the given id and save it to the database
+    // Update the parcel with the given Id and save it to the database
     @PostMapping("/{id}")
     public String update(@PathVariable Long id, @ModelAttribute Parcel parcel) {
         parcel.setId(id);
@@ -80,6 +82,23 @@ public class ParcelController {
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id) {
         parcelService.deleteById(id);
+        return "redirect:/parcels";
+    }
+
+    // Show the form to update the parcel status by Id
+    @GetMapping("/{id}/status")
+    public String showStatusForm(@PathVariable Long id, Model model) {
+        Parcel parcel = parcelService.findById(id);
+
+        model.addAttribute("parcel", parcel);                                       // Add the parcel with the given id to the model
+        model.addAttribute("nextStatuses", parcel.getStatus().getNextStatuses());   // Add the next possible statuses for the parcel to the model
+        return "parcels/status";
+    }
+
+    // Updates the parcel status by ID and saves the change and redirects to the parcels page
+    @PostMapping("/{id}/status")
+    public String updateStatus(@PathVariable Long id, @RequestParam ParcelStatus parcelStatus) {
+        parcelService.updateStatus(id, parcelStatus);
         return "redirect:/parcels";
     }
 }
