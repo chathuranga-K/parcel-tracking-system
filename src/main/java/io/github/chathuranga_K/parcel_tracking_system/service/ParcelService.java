@@ -2,19 +2,24 @@ package io.github.chathuranga_K.parcel_tracking_system.service;
 
 import io.github.chathuranga_K.parcel_tracking_system.enums.ParcelStatus;
 import io.github.chathuranga_K.parcel_tracking_system.model.Parcel;
+import io.github.chathuranga_K.parcel_tracking_system.model.ParcelHistory;
+import io.github.chathuranga_K.parcel_tracking_system.repository.ParcelHistoryRepository;
 import io.github.chathuranga_K.parcel_tracking_system.repository.ParcelRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
 @Service
 public class ParcelService {
     private final ParcelRepository parcelRepository;
+    private final ParcelHistoryRepository parcelHistoryRepository;
 
     // Parameterized constructor
-    public ParcelService(ParcelRepository parcelRepository) {
+    public ParcelService(ParcelRepository parcelRepository, ParcelHistoryRepository parcelHistoryRepository) {
         this.parcelRepository = parcelRepository;
+        this.parcelHistoryRepository = parcelHistoryRepository;
     }
 
     // Find and return all Parcels
@@ -52,8 +57,13 @@ public class ParcelService {
             throw new IllegalArgumentException("Cannot update status from " + parcel.getStatus() + " to " + parcelStatus + ".");
         }
 
-        // Save the updated parcel with the new status
+        // Set the updated parcel status
         parcel.setStatus(parcelStatus);
+        // Save the parcel history
+        parcelHistoryRepository.save(new ParcelHistory(parcel, parcelStatus, parcel.getCurrentLocation(), LocalDateTime.now(), "Status changed to " + parcelStatus));
+        // Save the updated parcel
         save(parcel);
     }
+
+
 }
