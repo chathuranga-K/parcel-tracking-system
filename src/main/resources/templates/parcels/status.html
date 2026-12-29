@@ -28,7 +28,7 @@
                         </div>
 
                         <div class="table-responsive-wrapper">
-                            <form th:action="@{/parcels/{id}/status(id=${parcel.id})}" method="post">
+                            <form th:if="${!nextStatuses.isEmpty()}" th:action="@{/parcels/{id}/status(id=${parcel.id})}" method="post">
                                 <p>Tracking ID: <strong th:text="${parcel.trackingId}"></strong></p>
                                 <p>Current status: <strong th:text="${parcel.status}"></strong></p>
 
@@ -42,6 +42,11 @@
 
                                 <button type="submit">Update status</button>
                             </form>
+
+                            <!-- Display a message if there are no further status updates available -->
+                            <div th:if="${nextStatuses.isEmpty()}">
+                                <p>No further status updates are available for this parcel.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
