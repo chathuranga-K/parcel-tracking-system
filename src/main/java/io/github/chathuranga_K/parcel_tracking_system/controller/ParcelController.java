@@ -74,8 +74,8 @@ public class ParcelController {
     // Update the parcel with the given Id and save it to the database
     @PostMapping("/{id}")
     public String update(@PathVariable Long id, @ModelAttribute Parcel parcel) {
-        parcel.setId(id);
-        parcelService.save(parcel);
+        parcel.setId(id);                       // Set the id of the parcel by given id
+        parcelService.save(parcel);             // Save the parcel to the database
         return "redirect:/parcels";
     }
 
@@ -101,5 +101,12 @@ public class ParcelController {
     public String updateStatus(@PathVariable Long id, @RequestParam ParcelStatus parcelStatus) {
         parcelService.updateStatus(id, parcelStatus);
         return "redirect:/parcels";
+    }
+
+    // Show history records of the parcel by given id
+    @GetMapping("/{id}/history")
+    public String showHistory(@PathVariable Long id, Model model) {
+        model.addAttribute("history", parcelService.getHistory(id));
+        return "parcels/history";
     }
 }
