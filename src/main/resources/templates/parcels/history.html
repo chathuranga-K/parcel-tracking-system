@@ -21,8 +21,14 @@
         <!-- Table Header Action bar combo -->
         <div class="container-fluid">
 
-            <!-- Table Header Action bar combo -->
-            <div class="workspace-header d-flex justify-content-between align-items-center">
+<!--            &lt;!&ndash; Table Header Action bar combo &ndash;&gt;-->
+<!--            <div class="d-flex justify-content-between align-items-center mb-3">-->
+<!--                <h2>Parcel <span th:text="${parcel.id}"></span> · <span th:text="${parcel.trackingId}"></span></h2>-->
+<!--                <a class="btn btn-primary" th:href="@{/parcels}">Back to Parcels</a>-->
+<!--            </div>-->
+            <div class="workspace-header d-flex justify-content-between align-items-center mb-3">
+                <p class="mb-1"><span class="text-muted">Parcel ID:</span> <strong th:text="${parcel.id}"></strong></p>
+                <p class="mb-0"><span class="text-muted">Tracking ID:</span> <strong th:text="${parcel.trackingId}"></strong></p>
                 <a class="btn btn-primary" th:href="@{/parcels}">Back to Parcel</a>
             </div>
 
