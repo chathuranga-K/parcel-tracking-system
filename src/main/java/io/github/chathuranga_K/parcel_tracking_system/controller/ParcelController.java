@@ -91,8 +91,8 @@ public class ParcelController {
     public String showStatusForm(@PathVariable Long id, Model model) {
         Parcel parcel = parcelService.findById(id);
 
-        model.addAttribute("parcel", parcel);                                       // Add the parcel with the given id to the model
-        model.addAttribute("nextStatuses", parcel.getStatus().getNextStatuses());   // Add the next possible statuses for the parcel to the model
+        model.addAttribute("parcel", parcel);                                       // Add the parcel by given id to the model
+        model.addAttribute("nextStatuses", parcel.getStatus().getNextStatuses());   // Add the next possible statuses to the model
         return "parcels/status";
     }
 
@@ -106,7 +106,8 @@ public class ParcelController {
     // Show history records of the parcel by given id
     @GetMapping("/{id}/history")
     public String showHistory(@PathVariable Long id, Model model) {
-        model.addAttribute("history", parcelService.getHistory(id));
+        model.addAttribute("parcel", parcelService.findById(id));           // Add the parcelId to the model
+        model.addAttribute("history", parcelService.getHistory(id));        // Add the history records to the model
         return "parcels/history";
     }
 }
