@@ -8,6 +8,7 @@ import io.github.chathuranga_K.parcel_tracking_system.repository.ParcelRepositor
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
@@ -63,6 +64,14 @@ public class ParcelService {
         parcelHistoryRepository.save(new ParcelHistory(parcel, parcelStatus, parcel.getCurrentLocation(), LocalDateTime.now(), "Status changed to " + parcelStatus));
         // Save the updated parcel
         save(parcel);
+    }
+
+    // Get the history of a Parcel by given ID
+    public List<ParcelHistory> getHistory(Long parcelId) {
+        return parcelHistoryRepository.findAll().stream()                                       // Get all parcel history records
+                .filter(history -> history.getParcel().getId().equals(parcelId))    // Filter the history for the specified parcel ID
+                .sorted(Comparator.comparing(ParcelHistory::getStatusDate).reversed())          // Sort the history by status date in descending order
+                .toList();
     }
 
 
