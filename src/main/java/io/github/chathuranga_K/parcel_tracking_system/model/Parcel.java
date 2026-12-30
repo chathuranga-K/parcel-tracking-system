@@ -4,6 +4,7 @@ import io.github.chathuranga_K.parcel_tracking_system.enums.Category;
 import io.github.chathuranga_K.parcel_tracking_system.enums.ParcelStatus;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDateTime;
 
@@ -13,8 +14,11 @@ public class Parcel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String trackingId;
-    private String senderName, senderAddress;
-    private String receiverName, receiverAddress;
+    private String senderName;
+    private String senderAddress;
+    private String receiverName;
+    private String receiverAddress;
+    @Positive(message = "Weight must be greater than zero.")
     private double weight;
     private Category category;
     private ParcelStatus status;

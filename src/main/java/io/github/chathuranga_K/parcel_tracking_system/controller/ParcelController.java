@@ -5,8 +5,10 @@ import io.github.chathuranga_K.parcel_tracking_system.enums.ParcelStatus;
 import io.github.chathuranga_K.parcel_tracking_system.model.Parcel;
 import io.github.chathuranga_K.parcel_tracking_system.service.ParcelService;
 import io.github.chathuranga_K.parcel_tracking_system.service.PostOfficeService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -57,9 +59,11 @@ public class ParcelController {
 
     // Get the form data and save it to the database
     @PostMapping
-    public String save(@ModelAttribute Parcel parcel,
+    public String save(@Valid @ModelAttribute Parcel parcel,
+                       BindingResult bindingResult,
                        @RequestParam Long originLocation,
-                       @RequestParam Long destinationLocation) {
+                       @RequestParam Long destinationLocation,
+                       Model model) {
         parcel.setTrackingId(parcelService.generateTrackingId());                       // Generate tracking ID
         parcel.setStatus(ParcelStatus.REGISTERED);                                      // Set status to REGISTERED
         parcel.setOriginLocation(postOfficeService.findById(originLocation));           // Set originLocation to the PostOffice by given id
@@ -67,6 +71,13 @@ public class ParcelController {
         parcel.setDestinationLocation(postOfficeService.findById(destinationLocation)); // Set destinationLocation to the PostOffice by given id
         parcel.setRegisteredDate(LocalDateTime.now());                                  // Set registeredDate to current date and time
 
+        // Validate the form data and return to the form if there are errors
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("categories", Category.values());            // Add all Category enum values to the model
+            model.addAttribute("statuses", ParcelStatus.values());          // Add all ParcelStatus enum values to the model
+            model.addAttribute("postOffices", postOfficeService.findAll()); // Add all PostOffice objects to the model
+            return "parcels/form";
+        }
         parcelService.save(parcel);                                                     // Save the parcel to the database
         return "redirect:/parcels";
     }

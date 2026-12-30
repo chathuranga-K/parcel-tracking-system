@@ -62,8 +62,7 @@
                         <!-- Weight LABEL-->
                         <div class="form-field mb-3">
                             <label for="weight" class="form-label">Weight (kg)</label>
-                            <input id="weight" type="number" step="0.01" class="form-control" placeholder="e.g. 2.5" th:field="*{weight}"
-                            >
+                            <input id="weight" type="number" step="0.01" class="form-control" placeholder="e.g. 2.5" th:field="*{weight}" required>
                             <div th:if="${#fields.hasErrors('weight')}" class="invalid-feedback d-block" th:errors="*{weight}"></div>
                         </div>
 
