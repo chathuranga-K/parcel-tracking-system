@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -72,6 +73,11 @@ public class ParcelService {
                 .filter(history -> history.getParcel().getId().equals(parcelId))    // Filter the history for the specified parcel ID
                 .sorted(Comparator.comparing(ParcelHistory::getStatusDate).reversed())          // Sort the history by status date in descending order
                 .toList();
+    }
+
+    // Find a Parcel by its tracking ID
+    public Optional<Parcel> findByTrackingId(String trackingId) {
+        return parcelRepository.findByTrackingId(trackingId);
     }
 
 
