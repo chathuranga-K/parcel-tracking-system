@@ -80,5 +80,9 @@ public class ParcelService {
         return parcelRepository.findByTrackingId(trackingId);
     }
 
+    public long countParcelsByStatus(ParcelStatus status) {
+        return parcelRepository.countParcelsByStatus(status);
+    }
+
 
 }
