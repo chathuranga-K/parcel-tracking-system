@@ -32,6 +32,7 @@ public class DashboardController {
         }
         model.addAttribute("parcelCounts", parcelCounts);                                           // Add parcel counts to the model
         model.addAttribute("activePostOfficeCount", postOfficeService.countActivePostOffices());    // Add active post office count to the model
+        model.addAttribute("recentUpdates", parcelService.getRecentUpdates());                      // Add recent parcel update records to the model
         return "dashboard/index";
     }
 }
