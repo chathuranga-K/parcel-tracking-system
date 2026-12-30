@@ -35,4 +35,9 @@ public class PostOfficeService {
     public void deleteById(Long id) {
         postOfficeRepository.deleteById(id);
     }
+
+    // Count the number of active post offices
+    public long countActivePostOffices() {
+        return postOfficeRepository.countByIsActiveTrue();
+    }
 }
