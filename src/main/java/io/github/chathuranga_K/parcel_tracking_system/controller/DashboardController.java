@@ -30,7 +30,8 @@ public class DashboardController {
         for (ParcelStatus status : ParcelStatus.values()) {
             parcelCounts.put(status, parcelService.countParcelsByStatus(status));
         }
-        model.addAttribute("parcelCounts", parcelCounts);       // Add parcel counts to the model
+        model.addAttribute("parcelCounts", parcelCounts);                                           // Add parcel counts to the model
+        model.addAttribute("activePostOfficeCount", postOfficeService.countActivePostOffices());    // Add active post office count to the model
         return "dashboard/index";
     }
 }
