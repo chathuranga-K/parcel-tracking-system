@@ -84,5 +84,9 @@ public class ParcelService {
         return parcelRepository.countParcelsByStatus(status);
     }
 
+    public List<ParcelHistory> getRecentUpdates() {
+        return parcelHistoryRepository.findTop10ByOrderByStatusDateDesc();
+    }
+
 
 }
