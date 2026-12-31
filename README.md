@@ -19,42 +19,47 @@ A web-based Parcel Tracking and Delivery Management System built with Java and S
 | Entities | PostOffice, Parcel, ParcelHistory |
 | Key operation | Record a parcel status change (creates a history entry and updates the current status) |
 | Customer feature | Track a parcel by tracking ID, with full journey history |
-| Optional features | QR code generation and scanning, user authentication |
 
 ### Business Rules
 
 | Rule | Description |
 |------|-------------|
-| Positive weight | Parcel weight must be a positive number |
-| Unique tracking ID | Each parcel has a unique tracking ID (e.g. PCL12345) |
-| Valid offices | A parcel cannot reference a non-existent post office |
-| Required fields | Names, contact numbers, weight, category and office selections are validated |
+| Positive weight | Parcel weight is required and must be greater than 0 |
+| Unique tracking ID | Each parcel gets a generated tracking ID (e.g. PCL1A2B3C) |
+| Valid offices | Origin, destination and current locations must be existing post offices |
+| Required fields | Sender and receiver names and addresses, weight, category and office selections are validated |
+| Contact number format | Post office contact numbers must be 10 digits starting with 0 |
+| Protected offices | A post office cannot be deleted while parcels are linked to it |
+| Allowed status changes | A parcel can only move to the next status allowed by its current status |
 | Status history | Every status change creates a new history record |
 
 ## Features
 
-- Add, update and list post offices, showing whether each is active or inactive
+- Add, update, activate/deactivate and list post offices
 - Register parcels with sender, receiver, weight, category, origin and destination offices
 - Generate a unique tracking ID for each parcel
-- Update parcel details such as contact details, delivery address and weight
+- Edit parcel details: sender, receiver, weight and category
 - Record status changes through the delivery lifecycle, with timestamp, location and remarks
 - Customer tracking page: search by tracking ID and view current status and full history
 - Dashboard: parcel count per status, active post office count and the 10 most recent updates
-- Clear message when a tracking ID cannot be found
-- Optional: QR code generation for each parcel, and QR scanning to retrieve parcel details
-- Optional: user authentication (not required by the brief)
+- Clear messages for validation errors and for a tracking ID that cannot be found
+
+### Future Improvements
+
+- QR code generation for each parcel, and QR scanning to retrieve parcel details
+- Staff login and user authentication
 
 ## Parcel Status Lifecycle
 
 ```
-Registered → At Origin Post Office → In Transit → At Destination Post Office → Out for Delivery → Delivered
+Registered → Accepted at Post Office → In Transit → Arrived at Destination → Out for Delivery → Delivered
 ```
 
 Exception statuses, used when normal delivery cannot continue:
 
-- Delivery Attempt Failed
+- Delivery Failed
 - On Hold
-- Returned to Origin
+- Returned to Sender
 
 ## Tech Stack
 
@@ -67,11 +72,8 @@ Exception statuses, used when normal delivery cannot continue:
 | Spring Data JPA / Hibernate | (managed by Spring Boot) | Database access and entity mapping |
 | MySQL | 8.0+ | Relational database |
 | Bean Validation | (managed by Spring Boot) | Input validation on forms |
-| ZXing | [version TBD] | QR code generation (optional feature) |
-| Spring Security | (managed by Spring Boot) | Authentication (optional feature) |
+| Bootstrap | 6.0.0-alpha.1 | Styling for the user interface |
 | Maven Wrapper | (`mvnw`) | Builds and runs the project without a separate Maven install |
-| JUnit 5 | (managed by Spring Boot) | Test framework |
-| Mockito | (managed by Spring Boot) | Fake collaborators for service tests |
 | Git / GitHub | — | Version control |
 
 ## Project Structure
@@ -80,21 +82,28 @@ Exception statuses, used when normal delivery cannot continue:
 parcel-tracking-system/
 ├── src/
 │   ├── main/
-│   │   ├── java/com/chathurangak/parceltracker/
-│   │   │   ├── controller/     # Web controllers (HTTP requests, views)
-│   │   │   ├── service/        # Business rules, status lifecycle, history
+│   │   ├── java/io/github/chathuranga_K/parcel_tracking_system/
+│   │   │   ├── controller/     # DashboardController, ParcelController,
+│   │   │   │                   # ParcelTrackingController, PostOfficeController
+│   │   │   ├── enums/          # Category, ParcelStatus
+│   │   │   ├── model/          # Parcel, ParcelHistory, PostOffice
 │   │   │   ├── repository/     # Spring Data JPA repositories
-│   │   │   ├── model/          # Entities (PostOffice, Parcel, ParcelHistory) and enums
-│   │   │   ├── dto/            # Form and request objects
-│   │   │   ├── exception/      # Custom exceptions and @ControllerAdvice handler
-│   │   │   └── config/         # Configuration, DataLoader, security (optional)
+│   │   │   ├── service/        # Business rules, status lifecycle, history
+│   │   │   └── ParcelTrackingSystemApplication.java
 │   │   └── resources/
-│   │       ├── templates/      # Thymeleaf views
-│   │       ├── static/         # CSS and JavaScript
+│   │       ├── static/
+│   │       │   ├── css/        # form.css, heading.css
+│   │       │   └── js/
+│   │       ├── templates/
+│   │       │   ├── dashboard/      # index.html
+│   │       │   ├── parcels/        # index, form, editForm, status, history
+│   │       │   ├── post-offices/   # index, form, editForm
+│   │       │   └── track/          # search, result
 │   │       └── application.properties
-│   └── test/java/...           # JUnit 5 and Mockito tests
-├── docs/                       # UML diagrams and screenshots
+│   └── test/
 ├── pom.xml
+├── mvnw
+├── mvnw.cmd
 └── README.md
 ```
 
@@ -119,7 +128,7 @@ cd parcel-tracking-system
 Log in to MySQL and create an empty database:
 
 ```sql
-CREATE DATABASE parcel_tracking;
+CREATE DATABASE postal_tracking;
 ```
 
 ### 3. Configure the Database Connection
@@ -127,14 +136,14 @@ CREATE DATABASE parcel_tracking;
 Edit `src/main/resources/application.properties`:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/parcel_tracking
+spring.datasource.url=jdbc:mysql://localhost:3306/postal_tracking
 spring.datasource.username=your_mysql_user
 spring.datasource.password=your_mysql_password
 spring.jpa.hibernate.ddl-auto=update
 spring.thymeleaf.cache=false
 ```
 
-Tables are created automatically on first start-up.
+Replace `your_mysql_user` and `your_mysql_password` with your own MySQL login. Do not commit a real password to GitHub. Tables are created automatically on first start-up.
 
 ### 4. Run the Application
 
@@ -147,12 +156,8 @@ On Windows, use `mvnw.cmd spring-boot:run`.
 Once the application has started, open:
 
 ```
-http://localhost:8080
+http://localhost:8080/dashboard
 ```
-
-### 5. Sample Data
-
-Sample post offices and parcels are loaded at start-up by `DataLoader` (in the `config` package). It only inserts data when the database is empty, so restarting the application does not create duplicates. To reset the data, drop and recreate the `parcel_tracking` database, then restart.
 
 ### Run the Tests
 
@@ -166,15 +171,13 @@ On Windows, use `mvnw.cmd test`.
 
 | Page | URL | Description |
 |------|-----|-------------|
-| Home | `/` | Entry point with a link to the tracking page |
 | Dashboard | `/dashboard` | Parcel counts by status, active office count, recent updates |
-| Post offices | `/offices` | List, add and update post offices |
+| Post offices | `/post-offices` | List, add and update post offices |
 | Parcels | `/parcels` | List and register parcels |
-| Parcel details | `/parcels/{id}` | Parcel details, update form and full status history |
+| Edit parcel | `/parcels/{id}/edit` | Update sender, receiver, weight and category |
+| Parcel history | `/parcels/{id}/history` | Full status history of a parcel |
 | Record status | `/parcels/{id}/status` | Record a new status change with location and remarks |
-| Track parcel | `/track` | Customer tracking by tracking ID |
-| QR scan *(optional)* | `/scan` | Scan a parcel QR code to view and update it |
-| Login *(optional)* | `/login` | Staff sign-in |
+| Track parcel | `/track/search` | Customer tracking by tracking ID |
 
 ## Architecture
 
@@ -183,23 +186,9 @@ The application follows a layered MVC structure:
 - **Controller** handles HTTP requests and returns Thymeleaf views. It contains no business rules.
 - **Service** holds the business rules: validation, the status lifecycle and history recording.
 - **Repository** handles data access through Spring Data JPA.
-- **Model** contains the JPA entities and the status enum.
+- **Model** contains the JPA entities and the status enums.
 
-Controllers depend on services, and services depend on repositories. Nothing calls upwards.
-
-## Documentation
-
-- Class diagram: [link TBD]
-- Sequence diagram (status update): [link TBD]
-- Development log: [DEVLOG.md](DEVLOG.md)
-- Design notes: [DESIGN-NOTES.md](DESIGN-NOTES.md)
-- Testing notes: [TESTING-NOTES.md](TESTING-NOTES.md)
-
-## Known Limitations
-
-- Data is stored in MySQL, so records persist between restarts, but the sample data is only seeded into an empty database.
-- QR scanning needs a device with a camera, or a QR image upload as a fallback.
-- [Add any further limitations you identify.]
+Controllers depend on services, and services depend on repositories.
 
 ## Licence
 
