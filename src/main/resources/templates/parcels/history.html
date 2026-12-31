@@ -1,61 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Parcel Registry</title>
-    <!-- Thymeleaf Style Sheet link -->
-    <link rel="stylesheet" th:href="@{/css/heading.css}">
+    <head>
+        <meta charset="UTF-8">
+        <title>Parcel History</title>
+        <!-- Thymeleaf Style Sheet link -->
+        <link rel="stylesheet" th:href="@{/css/heading.css}">
 
-    <!-- BootStrap Frame work CSS layout -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
-</head>
-<body class="app-background">
+        <!-- BootStrap Frame work CSS layout -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    </head>
+    <body class="app-background">
 
-<!-- Top Navigation Header -->
-<div class="app-navbar">
-    <h1 class="app-title">Parcel Status History</h1>
-</div>
+        <!-- Top Navigation Header -->
+        <div class="app-navbar">
+            <h1 class="app-title">Parcel Status History</h1>
+        </div>
 
-<div class="container workspace-container">
-    <div class="card workspace-card">
-        <!-- Table Header Action bar combo -->
-        <div class="container-fluid">
+        <div class="container workspace-container">
+            <div class="card workspace-card">
+                <!-- Table Header Action bar combo -->
+                <div class="container-fluid">
 
-<!--            &lt;!&ndash; Table Header Action bar combo &ndash;&gt;-->
-<!--            <div class="d-flex justify-content-between align-items-center mb-3">-->
-<!--                <h2>Parcel <span th:text="${parcel.id}"></span> · <span th:text="${parcel.trackingId}"></span></h2>-->
-<!--                <a class="btn btn-primary" th:href="@{/parcels}">Back to Parcels</a>-->
-<!--            </div>-->
-            <div class="workspace-header d-flex justify-content-between align-items-center mb-3">
-                <p class="mb-1"><span class="text-muted">Parcel ID:</span> <strong th:text="${parcel.id}"></strong></p>
-                <p class="mb-0"><span class="text-muted">Tracking ID:</span> <strong th:text="${parcel.trackingId}"></strong></p>
-                <a class="btn btn-primary" th:href="@{/parcels}">Back to Parcel</a>
-            </div>
+                    <div class="workspace-header d-flex justify-content-between align-items-center mb-3">
+                        <p class="mb-1"><span class="text-muted">Parcel ID:</span> <strong th:text="${parcel.id}"></strong></p>
+                        <p class="mb-0"><span class="text-muted">Tracking ID:</span> <strong th:text="${parcel.trackingId}"></strong></p>
+                        <a class="btn btn-primary" th:href="@{/parcels}">Back to Parcel</a>
+                    </div>
 
-            <!-- Central Data Grid table container -->
-            <div class="table-responsive-wrapper ">
-                <table class="table table-hover custom-table">
-                    <thead>
-                    <tr>
-                        <th scope="col">Status</th>
-                        <th scope="col">Date Changed</th>
-                        <th scope="col">Current Location</th>
-                        <th scope="col">Remarks</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <!-- Iteration loop to display post office details-->
-                    <tr th:each="record : ${history}">
-                        <td th:text= "${record.status}"></td>
-                        <td th:text= "${#temporals.format(record.statusDate, 'dd MMM yyyy, HH:mm')}"></td>
-                        <td th:text= "${record.location?.name}"></td>
-                        <td th:text= "${record.remarks}"></td>
-                    </tr>
-                    </tbody>
-                </table>
+                    <!-- Central Data Grid table container -->
+                    <div class="table-responsive-wrapper ">
+                        <table class="table table-hover custom-table">
+                            <thead>
+                            <tr>
+                                <th scope="col">Status</th>
+                                <th scope="col">Date Changed</th>
+                                <th scope="col">Current Location</th>
+                                <th scope="col">Remarks</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <!-- Iteration loop to display post office details-->
+                            <tr th:each="record : ${history}">
+                                <td th:text= "${record.status}"></td>
+                                <td th:text= "${#temporals.format(record.statusDate, 'dd MMM yyyy, HH:mm')}"></td>
+                                <td th:text= "${record.location?.name}"></td>
+                                <td th:text= "${record.remarks}"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</div>
-</body>
+    </body>
 </html>
