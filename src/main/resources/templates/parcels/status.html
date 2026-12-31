@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>Add parcel status update page</title>
+        <title>Update Parcel Status </title>
         <!-- main style sheet -->
         <link rel="stylesheet" th:href="@{/css/heading.css}">
         <!-- forms style sheet -->
@@ -25,6 +25,8 @@
                     <div class="card workspace-card">
                         <div class="workspace-header text-center">
                             <h2>Choose the status for <span th:text="${parcel.id}"></span> parcel</h2>
+                            <a class="btn btn-primary" th:href="@{/parcels}">View All Parcels</a>
+
                         </div>
 
                         <div class="table-responsive-wrapper">
@@ -33,14 +35,18 @@
                                 <p>Current status: <strong th:text="${parcel.status}"></strong></p>
 
                                 <label for="parcelStatus">New status:</label>
-                                <select id="parcelStatus" name="parcelStatus" required>
+                                <select id="parcelStatus" name="parcelStatus" class="form-control" required>
                                     <option value="" disabled selected>Choose a status</option>
                                     <option th:each="next : ${nextStatuses}"
                                             th:value="${next}"
                                             th:text="${next}"></option>
                                 </select>
 
-                                <button type="submit">Update status</button>
+                                <!-- UPDATE BUTTON -->
+                                <div>
+                                    <a th:href="@{/parcels}" class="btn btn-sm btn-action-delete">Cancel</a>
+                                    <button type="submit" class="btn btn-sm btn-action-edit">Update</button>
+                                </div>
                             </form>
 
                             <!-- Display a message if there are no further status updates available -->
