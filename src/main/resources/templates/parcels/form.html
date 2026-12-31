@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Add New Branch</title>
+    <title>Create New Parcel</title>
     <!-- main style sheet -->
     <link rel="stylesheet" th:href="@{/css/heading.css}">
     <!-- forms style sheet -->
@@ -34,35 +34,35 @@
                         <!-- Sender Name LABEL-->
                         <div class="form-field mb-3">
                             <label for="senderName" class="form-label">Sender Name</label>
-                            <input id="senderName" type="text" class="form-control" placeholder="e.g. John Doe" th:field="*{senderName}" required>
+                            <input id="senderName" type="text" class="form-control" placeholder="e.g. John Doe" th:field="*{senderName}">
                             <div th:if="${#fields.hasErrors('senderName')}" class="invalid-feedback d-block" th:errors="*{senderName}"></div>
                         </div>
 
                         <!-- Sender Address LABEL-->
                         <div class="form-field mb-3">
                             <label for="senderAddress" class="form-label">Sender Address</label>
-                            <input id="senderAddress" type="text" class="form-control" placeholder="e.g. 123 Main St, City, Country" th:field="*{senderAddress}" required>
+                            <input id="senderAddress" type="text" class="form-control" placeholder="e.g. 123 Main St, City, Country" th:field="*{senderAddress}">
                             <div th:if="${#fields.hasErrors('senderAddress')}" class="invalid-feedback d-block" th:errors="*{senderAddress}"></div>
                         </div>
 
                         <!-- Receiver Name LABEL-->
                         <div class="form-field mb-3">
                             <label for="receiverName" class="form-label">Receiver Name</label>
-                            <input id="receiverName" type="text" class="form-control" placeholder="e.g. Jane Smith" th:field="*{receiverName}" required>
+                            <input id="receiverName" type="text" class="form-control" placeholder="e.g. Jane Smith" th:field="*{receiverName}">
                             <div th:if="${#fields.hasErrors('receiverName')}" class="invalid-feedback d-block" th:errors="*{receiverName}"></div>
                         </div>
 
                         <!-- Receiver Address LABEL-->
                         <div class="form-field mb-3">
                             <label for="receiverAddress" class="form-label">Receiver Address</label>
-                            <input id="receiverAddress" type="text" class="form-control" placeholder="e.g. 456 Elm St, City, Country" th:field="*{receiverAddress}" required>
+                            <input id="receiverAddress" type="text" class="form-control" placeholder="e.g. 456 Elm St, City, Country" th:field="*{receiverAddress}">
                             <div th:if="${#fields.hasErrors('receiverAddress')}" class="invalid-feedback d-block" th:errors="*{receiverAddress}"></div>
                         </div>
 
                         <!-- Weight LABEL-->
                         <div class="form-field mb-3">
                             <label for="weight" class="form-label">Weight (kg)</label>
-                            <input id="weight" type="number" step="0.01" class="form-control" placeholder="e.g. 2.5" th:field="*{weight}" required>
+                            <input id="weight" type="number" step="0.01" class="form-control" placeholder="e.g. 2.5" th:field="*{weight}">
                             <div th:if="${#fields.hasErrors('weight')}" class="invalid-feedback d-block" th:errors="*{weight}"></div>
                         </div>
 
