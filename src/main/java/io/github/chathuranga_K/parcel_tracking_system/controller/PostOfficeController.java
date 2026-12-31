@@ -2,7 +2,9 @@ package io.github.chathuranga_K.parcel_tracking_system.controller;
 
 import io.github.chathuranga_K.parcel_tracking_system.model.PostOffice;
 import io.github.chathuranga_K.parcel_tracking_system.service.PostOfficeService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -46,16 +48,30 @@ public class PostOfficeController {
 
     // Get the form data and save it to the database
     @PostMapping
-    public String save(@ModelAttribute PostOffice postOffice) {
-        postOfficeService.save(postOffice);
+    public String save(@Valid @ModelAttribute PostOffice postOffice, BindingResult bindingResult, Model model) {
+        // Check if there are any validation errors and show an error message
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("postOffice", postOffice);
+            return "post-offices/form";
+        }
+        else {
+            postOfficeService.save(postOffice);
+        }
         return "redirect:/post-offices";
     }
 
     // Update the post office with the given id and save it to the database
     @PostMapping("/{id}")
-    public String update(@PathVariable Long id, @ModelAttribute PostOffice postOffice) {
-        postOffice.setId(id);
-        postOfficeService.save(postOffice);
+    public String update(@PathVariable Long id, @Valid @ModelAttribute PostOffice postOffice, BindingResult bindingResult, Model model) {
+        // Check if there are any validation errors and show an error message
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("postOffice", postOffice);
+            return "post-offices/editForm";
+        }
+        else {
+            postOffice.setId(id);
+            postOfficeService.save(postOffice);
+        }
         return "redirect:/post-offices";
     }
 
@@ -63,7 +79,7 @@ public class PostOfficeController {
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
 
-        // catches the IllegalArgumentException thrown by the PostOfficeService when trying to delete a post office that has parcels linked to it and adds an error message to the redirect attributes
+        // Delete a post office that has parcels linked to it gets an error message
         try{
             postOfficeService.deleteById(id);
         }

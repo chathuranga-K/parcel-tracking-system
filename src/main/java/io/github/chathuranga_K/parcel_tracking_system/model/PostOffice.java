@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 public class PostOffice {
@@ -13,6 +14,7 @@ public class PostOffice {
     private String name;
     private String district;
     private String province;
+    @Pattern(regexp = "^0\\d{9}$", message = "Contact number must be a 10 digit number starting with 0")
     private String contactNumber;
     private boolean isActive = true;
 
