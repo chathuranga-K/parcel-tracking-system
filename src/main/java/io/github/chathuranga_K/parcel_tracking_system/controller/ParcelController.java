@@ -78,16 +78,30 @@ public class ParcelController {
             model.addAttribute("postOffices", postOfficeService.findAll()); // Add all PostOffice objects to the model
             return "parcels/form";
         }
-        parcelService.save(parcel);                                                     // Save the parcel to the database
-        return "redirect:/parcels";
+        else {
+            parcelService.save(parcel);                                                     // Save the parcel to the database
+            return "redirect:/parcels";
+        }
     }
 
     // Update the parcel with the given Id and save it to the database
     @PostMapping("/{id}")
-    public String update(@PathVariable Long id, @ModelAttribute Parcel parcel) {
-        parcel.setId(id);                       // Set the id of the parcel by given id
-        parcelService.save(parcel);             // Save the parcel to the database
-        return "redirect:/parcels";
+    public String update(@PathVariable Long id, @Valid @ModelAttribute Parcel parcel, BindingResult bindingResult, Model model) {
+        Parcel savedParcel = parcelService.findById(id); // Find the parcel by given id
+        if (bindingResult.hasErrors()) {
+            parcel.setRegisteredDate(savedParcel.getRegisteredDate());              // Update the Registered Date
+            parcel.setOriginLocation(savedParcel.getOriginLocation());              // Update the Origin Location
+            parcel.setDestinationLocation(savedParcel.getDestinationLocation());    // Update the Destination Location
+            model.addAttribute("categories", Category.values());            // Add all Category enum values to the model
+            model.addAttribute("statuses", ParcelStatus.values());          // Add all ParcelStatus enum values to the model
+            model.addAttribute("postOffices", postOfficeService.findAll()); // Add all PostOffice objects to the model
+            return "parcels/editForm";
+        }
+        else {
+            parcel.setId(id);                       // Set the id of the parcel by given id
+            parcelService.save(parcel);             // Save the parcel to the database
+            return "redirect:/parcels";
+        }
     }
 
     // Delete the parcel with the given id and redirect to the parcels page
