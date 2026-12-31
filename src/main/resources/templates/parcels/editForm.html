@@ -73,14 +73,18 @@
                         <!-- Category LABEL-->
                         <div class="form-field mb-3">
                             <label for="category" class="form-label">Category</label>
-                            <input id="category" type="text" class="form-control" placeholder="e.g. Electronics" th:field="*{category}" required>
+                            <!-- Category Dropdown -->
+                            <select id="category" th:field="*{category}" class="form-control" required>
+                                <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+                            </select>
                             <div th:if="${#fields.hasErrors('category')}" class="invalid-feedback d-block" th:errors="*{category}"></div>
                         </div>
 
                         <!-- Status LABEL-->
                         <div class="form-field mb-3">
                             <label for="status" class="form-label">Status</label>
-                            <select id="status" class="form-control" th:field="*{status}" required>
+                            <!-- Status Dropdown -->
+                            <select id="status"  th:field="*{status}" class="form-control" required>
                                 <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option>
                             </select>
                         </div>
@@ -88,30 +92,16 @@
                         <!-- Registered Date LABEL-->
                         <div class="form-field mb-3">
                             <label for="registeredDate" class="form-label">Registered Date</label>
-                                <input id="registeredDate" type="date" class="form-control" th:field="*{registeredDate}" required>
-                            <div th:if="${#fields.hasErrors('registeredDate')}" class="invalid-feedback d-block" th:errors="*{registeredDate}"></div>
+                            <input id="registeredDate" type="text" class="form-control" th:value="${#temporals.format(parcel.registeredDate, 'yyyy-MM-dd')}" readonly>
                         </div>
 
                         <!-- Origin Location LABEL-->
-                        <div class="form-field mb-3">
-                            <label for="originLocation" class="form-label">Origin Location</label>
-                            <input id="originLocation" type="text" class="form-control" placeholder="e.g. New York, USA" th:field="*{originLocation}" required>
-                            <div th:if="${#fields.hasErrors('originLocation')}" class="invalid-feedback d-block" th:errors="*{originLocation}"></div>
-                        </div>
+                        <label for="originLocation" class="form-label">Origin Location</label>
+                        <input id="originLocation" type="text" class="form-control" th:value="${parcel.originLocation.name}" readonly>
 
                         <!-- Destination Location LABEL-->
-                        <div class="form-field mb-3">
-                            <label for="destinationLocation" class="form-label">Destination Location</label>
-                            <input id="destinationLocation" type="text" class="form-control" placeholder="e.g. London, UK" th:field="*{destinationLocation}" required>
-                            <div th:if="${#fields.hasErrors('destinationLocation')}" class="invalid-feedback d-block" th:errors="*{destinationLocation}"></div>
-                        </div>
-
-                        <!-- Current Location LABEL-->
-                        <div class="form-field mb-3">
-                            <label for="currentLocation" class="form-label">Current Location</label>
-                            <input id="currentLocation" type="text" class="form-control" placeholder="e.g. Paris, France" th:field="*{currentLocation}" required>
-                            <div th:if="${#fields.hasErrors('currentLocation')}" class="invalid-feedback d-block" th:errors="*{currentLocation}"></div>
-                        </div>
+                        <label for="destinationLocation" class="form-label">Destination Location</label>
+                        <input id="destinationLocation" type="text" class="form-control" th:value="${parcel.destinationLocation.name}" readonly>
 
                         <!-- SUBMIT BUTTON -->
                         <div>
