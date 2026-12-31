@@ -5,6 +5,7 @@ import io.github.chathuranga_K.parcel_tracking_system.enums.ParcelStatus;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDateTime;
@@ -17,12 +18,15 @@ public class Parcel {
     private String trackingId;
     @NotBlank(message = "Sender name is required.")
     private String senderName;
+    @NotBlank(message = "Sender address is required.")
     private String senderAddress;
     @NotBlank(message = "Receiver name is required.")
     private String receiverName;
+    @NotBlank(message = "Receiver address is required.")
     private String receiverAddress;
+    @NotNull(message = "Weight is required.")
     @Positive(message = "Weight must be greater than zero.")
-    private double weight;
+    private Double weight;
     private Category category;
     private ParcelStatus status;
     private LocalDateTime registeredDate;
@@ -38,7 +42,7 @@ public class Parcel {
     public Parcel() {}
 
     // Parameterized constructor for creating a new Parcel
-    public Parcel(String trackingId, String senderName, String senderAddress, String receiverName, String receiverAddress, double weight, Category category, ParcelStatus status, LocalDateTime registeredDate, PostOffice originLocation, PostOffice destinationLocation, PostOffice currentLocation) {
+    public Parcel(String trackingId, String senderName, String senderAddress, String receiverName, String receiverAddress, Double weight, Category category, ParcelStatus status, LocalDateTime registeredDate, PostOffice originLocation, PostOffice destinationLocation, PostOffice currentLocation) {
         this.trackingId = trackingId;
         this.senderName = senderName;
         this.senderAddress = senderAddress;
@@ -91,9 +95,9 @@ public class Parcel {
         this.receiverAddress = receiverAddress;}
 
     // weight
-    public double getWeight() {
+    public Double getWeight() {
         return weight;}
-    public void setWeight(double weight) {
+    public void setWeight(Double weight) {
         this.weight = weight;}
 
     // category
