@@ -96,12 +96,16 @@
                         </div>
 
                         <!-- Origin Location LABEL-->
-                        <label for="originLocation" class="form-label">Origin Location</label>
-                        <input id="originLocation" type="text" class="form-control" th:value="${parcel.originLocation.name}" readonly>
+                        <div class="form-field mb-3">
+                            <label for="originLocation" class="form-label">Origin Location</label>
+                            <input id="originLocation" type="text" class="form-control" th:value="${parcel.originLocation.name}" readonly>
+                        </div>
 
                         <!-- Destination Location LABEL-->
-                        <label for="destinationLocation" class="form-label">Destination Location</label>
-                        <input id="destinationLocation" type="text" class="form-control" th:value="${parcel.destinationLocation.name}" readonly>
+                        <div class="form-field mb-3">
+                            <label for="destinationLocation" class="form-label">Destination Location</label>
+                            <input id="destinationLocation" type="text" class="form-control" th:value="${parcel.destinationLocation.name}" readonly>
+                        </div>
 
                         <!-- SUBMIT BUTTON -->
                         <div>
