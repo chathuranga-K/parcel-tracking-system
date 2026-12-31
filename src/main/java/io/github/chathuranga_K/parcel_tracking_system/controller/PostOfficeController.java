@@ -5,6 +5,7 @@ import io.github.chathuranga_K.parcel_tracking_system.service.PostOfficeService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 // http://localhost:8080/post-offices
 @Controller
@@ -16,6 +17,8 @@ public class PostOfficeController {
     public PostOfficeController(PostOfficeService postOfficeService) {
         this.postOfficeService = postOfficeService;
     }
+
+    // ---------- HTML endpoints for displaying and managing post offices web pages ----------
 
     // http://localhost:8080/post-offices/index
     // Get all post offices and display them in the index.html page
@@ -58,8 +61,15 @@ public class PostOfficeController {
 
     // Delete the post office with the given id and redirect to the post offices page
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable Long id) {
-        postOfficeService.deleteById(id);
+    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+
+        // catches the IllegalArgumentException thrown by the PostOfficeService when trying to delete a post office that has parcels linked to it and adds an error message to the redirect attributes
+        try{
+            postOfficeService.deleteById(id);
+        }
+        catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/post-offices";
     }
 }

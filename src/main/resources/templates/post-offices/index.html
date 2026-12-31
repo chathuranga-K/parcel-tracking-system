@@ -29,6 +29,7 @@
 
                     <!-- Central Data Grid table container -->
                     <div class="table-responsive-wrapper ">
+                        <div th:if = "${error}" class="alert alert-danger" th:text="${error}"></div>
                         <table class="table table-hover custom-table">
                             <thead>
                             <tr>

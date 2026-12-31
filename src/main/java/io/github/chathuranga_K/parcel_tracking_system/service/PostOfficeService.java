@@ -1,6 +1,7 @@
 package io.github.chathuranga_K.parcel_tracking_system.service;
 
 import io.github.chathuranga_K.parcel_tracking_system.model.PostOffice;
+import io.github.chathuranga_K.parcel_tracking_system.repository.ParcelRepository;
 import io.github.chathuranga_K.parcel_tracking_system.repository.PostOfficeRepository;
 import org.springframework.stereotype.Service;
 
@@ -10,10 +11,11 @@ import java.util.List;
 public class PostOfficeService {
     // Declare a private final field for PostOfficeRepository
     private final PostOfficeRepository postOfficeRepository;
+    private final ParcelRepository parcelRepository;
 
-    // Constructor injection for PostOfficeRepository
-    public PostOfficeService(PostOfficeRepository repository) {
+    public PostOfficeService(PostOfficeRepository repository, ParcelRepository parcelRepository) {
         this.postOfficeRepository = repository;
+        this.parcelRepository = parcelRepository;
     }
 
     // Find and return all PostOffices
@@ -33,7 +35,16 @@ public class PostOfficeService {
 
     // Delete a PostOffice by its ID
     public void deleteById(Long id) {
-        postOfficeRepository.deleteById(id);
+
+        long parcelCount = parcelRepository.countLinkedParcels(id);
+
+        // Check if there are any parcels linked to the post office before deletion
+        if (parcelCount > 0) {
+            throw new IllegalArgumentException("This post office has parcels linked to it and cannot be deleted.");
+        }
+        else {
+            postOfficeRepository.deleteById(id);
+        }
     }
 
     // Count the number of active post offices
